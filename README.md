@@ -1,87 +1,87 @@
 # Project1
 Working with arrays and strings.
 
-Вариант 8. Задание 1.
+Вариант 8. Задание 1. 
 Написать программу с реализацией собственной функции dot(A, B), которая
 производит умножение двух матриц A и B. Обязательно проверить
 соответствие размерности массивов.
 
 Решение на языке C++:
 
-#include <iostream>
-
-using namespace std;
-
-void dot(double** A, int N1, int M1, double** B, int N2, int M2, double** C)
-{
-	system("chcp 65001 > nul");
-
-	if (M1 != N2)
+	#include <iostream>
+	
+	using namespace std;
+	
+	void dot(double** A, int N1, int M1, double** B, int N2, int M2, double** C)
 	{
-		cout << "!Невозможно выполнить умножение матриц!" << endl;
-		cout << "Количество столбцов матрицы A не равно количеству строк матрицы B." << endl;
-		return;
+		system("chcp 65001 > nul");
+	
+		if (M1 != N2)
+		{
+			cout << "!Невозможно выполнить умножение матриц!" << endl;
+			cout << "Количество столбцов матрицы A не равно количеству строк матрицы B." << endl;
+			return;
+		}
+		
+		for (int i = 0; i < N1; i++)
+			for (int j = 0; j < M2; j++)
+				for (int k = C[i][j] = 0; k < M1; k++)
+					C[i][j] += A[i][k] * B[k][j];
 	}
 	
-	for (int i = 0; i < N1; i++)
-		for (int j = 0; j < M2; j++)
-			for (int k = C[i][j] = 0; k < M1; k++)
-				C[i][j] += A[i][k] * B[k][j];
-}
-
-void main()
-{
-	system("chcp 65001 > nul");
-
-	cout << "Вариант 8. Задание 1." << endl;
-
-	int N1, M1, N2, M2;
-
-	cout << "Введите количество строк и столбцов матрицы A: ";
-		cin >> N1 >> M1;
-
-	cout << "Введите количество строк и столбцов матрицы B: ";
-		cin >> N2 >> M2;
-
-	double** A = new double* [N1];
-	double** B = new double* [N2];
-	double** C = new double* [N1];
-	for (int i = 0; i < N1; i++) A[i] = new double[M1];
-	for (int i = 0; i < N2; i++) B[i] = new double[M2];
-	for (int i = 0; i < N1; i++) C[i] = new double[M2];
-
-	cout << "Введите элементы матрицы A:" << endl;
-	for (int i = 0; i < N1; i++) 
-		for (int j = 0; j < M1; j++)
-			cin >> A[i][j];
-
-	cout << "Введите элементы матрицы B:" << endl;
-	for (int i = 0; i < N2; i++)
-		for (int j = 0; j < M2; j++)
-			cin >> B[i][j];
-
-	dot(A, N1, M1, B, N2, M2, C);
-
-	if (M1 == N2)
+	void main()
 	{
-		cout << "Матрица C, полученная в результате произведения матриц A и B:" << endl;
-		for (int i = 0; i < N1; i++)
-		{
+		system("chcp 65001 > nul");
+	
+		cout << "Вариант 8. Задание 1." << endl;
+	
+		int N1, M1, N2, M2;
+	
+		cout << "Введите количество строк и столбцов матрицы A: ";
+			cin >> N1 >> M1;
+	
+		cout << "Введите количество строк и столбцов матрицы B: ";
+			cin >> N2 >> M2;
+	
+		double** A = new double* [N1];
+		double** B = new double* [N2];
+		double** C = new double* [N1];
+		for (int i = 0; i < N1; i++) A[i] = new double[M1];
+		for (int i = 0; i < N2; i++) B[i] = new double[M2];
+		for (int i = 0; i < N1; i++) C[i] = new double[M2];
+	
+		cout << "Введите элементы матрицы A:" << endl;
+		for (int i = 0; i < N1; i++) 
+			for (int j = 0; j < M1; j++)
+				cin >> A[i][j];
+	
+		cout << "Введите элементы матрицы B:" << endl;
+		for (int i = 0; i < N2; i++)
 			for (int j = 0; j < M2; j++)
-				cout << C[i][j] << " ";
-			cout << endl;
+				cin >> B[i][j];
+	
+		dot(A, N1, M1, B, N2, M2, C);
+	
+		if (M1 == N2)
+		{
+			cout << "Матрица C, полученная в результате произведения матриц A и B:" << endl;
+			for (int i = 0; i < N1; i++)
+			{
+				for (int j = 0; j < M2; j++)
+					cout << C[i][j] << " ";
+				cout << endl;
+			}
 		}
+	
+		for (int i = 0; i < N1; i++) delete[] A[i];
+		for (int i = 0; i < N2; i++) delete[] B[i];
+		for (int i = 0; i < N1; i++) delete[] C[i];
+		delete[] A; delete[] B; delete[] C;
 	}
-
-	for (int i = 0; i < N1; i++) delete[] A[i];
-	for (int i = 0; i < N2; i++) delete[] B[i];
-	for (int i = 0; i < N1; i++) delete[] C[i];
-	delete[] A; delete[] B; delete[] C;
-}
 
 Наборы тестов:
 
-# 1
+№ 1
 Вариант 8. Задание 1.
 Введите количество строк и столбцов матрицы A: 3 2
 Введите количество строк и столбцов матрицы B: 2 1
@@ -97,7 +97,7 @@ void main()
 22
 37
 
-# 2
+№ 2
 Вариант 8. Задание 1.
 Введите количество строк и столбцов матрицы A: 2 3
 Введите количество строк и столбцов матрицы B: 2 1
@@ -110,7 +110,7 @@ void main()
 !Невозможно выполнить умножение матриц!
 Количество столбцов матрицы A не равно количеству строк матрицы B.
 
-# 3
+№ 3
 Вариант 8. Задание 1.
 Введите количество строк и столбцов матрицы A: 2 3
 Введите количество строк и столбцов матрицы B: 3 2
@@ -129,50 +129,50 @@ void main()
 Дан текст. Найти в нем все номера телефонов. Номера телефонов начинаются
 с цифры 8 и содержат ровно 11 цифр. Не использовать регулярные выражения.
 
-# Комментарий: Решение создано так, что телефонным номером считается любая последовательность без пробелов и других знаков между цифрами, начинающаяся с 8 и содержащая 11 цифр (пример: в строке "889090857967" будет содержаться 2 номера: 88909085796 и 89090857967).
+// Комментарий: Решение создано так, что телефонным номером считается любая последовательность без пробелов и других знаков между цифрами, начинающаяся с 8 и содержащая 11 цифр (пример: в строке "889090857967" будет содержаться 2 номера: 88909085796 и 89090857967).
 
 Решение на языке C++:
 
-#include <iostream>
-#include <string>
-
-using namespace std;
-
-void main()
-{
-	system("chcp 65001 > nul");
-
-	cout << "Вариант 8. Задание 2." << endl;
-
-	string s;
-	cout << "Введите текст:" << endl;
-	getline(cin, s);
-	cout << "Все найденные телефонные номера:" << endl;
-
-	for (int i = 0; i <= (int)s.length() - 11; i++)
+	#include <iostream>
+	#include <string>
+	
+	using namespace std;
+	
+	void main()
 	{
-		if (s[i] == '8')
+		system("chcp 65001 > nul");
+	
+		cout << "Вариант 8. Задание 2." << endl;
+	
+		string s;
+		cout << "Введите текст:" << endl;
+		getline(cin, s);
+		cout << "Все найденные телефонные номера:" << endl;
+	
+		for (int i = 0; i <= (int)s.length() - 11; i++)
 		{
-			bool phone = true;
-			for (int j = 1; j < 11; j++)
+			if (s[i] == '8')
 			{
-				if (!isdigit(s[i + j]))
+				bool phone = true;
+				for (int j = 1; j < 11; j++)
 				{
-					phone = false;
-					break;
+					if (!isdigit(s[i + j]))
+					{
+						phone = false;
+						break;
+					}
 				}
-			}
-			if (phone)
-			{
-				cout << s.substr(i, 11) << endl;
+				if (phone)
+				{
+					cout << s.substr(i, 11) << endl;
+				}
 			}
 		}
 	}
-}
 
 Наборы тестов:
 
-# 1
+№ 1
 Вариант 8. Задание 2.
 Введите текст:
 Привет! Меня зовут Ксюша. Мой номер - 89090857645. Номер моей мамы - 89068654567.
@@ -180,7 +180,7 @@ void main()
 89090857645
 89068654567
 
-# 2
+№ 2
 Вариант 8. Задание 2.
 Введите текст:
 Туту руру пуруру 8987655256376536387876 арара 0387465284
@@ -188,7 +188,7 @@ void main()
 89876552563
 87655256376
 
-# 3
+№ 3
 Вариант 8. Задание 2.
 Введите текст:
 85764856739 8 986 785 64 78 76785674894 865784675385 8(909)085-74-56
